@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yibo Wu</title>
+<meta name="description" content="Yibo Wu builds ML systems at Perplexity AI, making large models fast to train and serve.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEF1F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1318" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Yibo Wu">
+<meta property="og:description" content="ML systems at Perplexity AI, making large models fast to train and serve.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://wetabq.github.io/">
+<meta property="og:image" content="https://wetabq.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/archivo.woff2") format("woff2");
+  font-weight: 400 750;
+  font-stretch: 100% 118%;
+  font-display: swap;
+}
+
+/* Colours are taken from the portrait: mist, shirt, the ridges behind. */
+:root {
+  color-scheme: light dark;
+  --paper: #EEF1F3;
+  --ink: #0E1A22;
+  --muted: #586771;
+  --faint: #66737D;
+  --rule: #CBD4DA;
+  --accent: #2E5F78;
+  --photo-bg: #C9D3DA;
+  --print: #FBFCFD;
+  --shadow: 14 26 34;
+  --l0: #2E5F78;
+  --l1: #6F98B5;
+  --l2: #93AFBD;
+  --hl: #DDE5EA;
+  --label: 7rem;
+  --gap: 2rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0B1318;
+    --ink: #E3E9ED;
+    --muted: #93A3AE;
+    --faint: #7A8994;
+    --rule: #24323C;
+    --accent: #8FBFD8;
+    --photo-bg: #1B2730;
+    --print: #DDE5EA;
+    --shadow: 0 0 0;
+    --l0: #8FBFD8;
+    --l1: #5D88A6;
+    --l2: #42616F;
+    --hl: #192B36;
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 106.25%;
+  font-weight: 420;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body { margin: 0; }
+h1, h2, h3, p, ol, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+  transition: text-decoration-color .15s, color .15s;
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* One measure for the whole page: the name, the trace, every date and
+   the portrait all end on the same right edge. */
+.page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem) 3.5rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+/* Hero: a small round portrait sits on the name's line ---------------- */
+
+.id { display: flex; align-items: center; gap: clamp(.8rem, 2.6vw, 1.5rem); }
+.id img {
+  display: block;
+  flex: none;
+  width: clamp(3.2rem, 10vw, 5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--photo-bg);
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+.name {
+  font-size: clamp(2.6rem, 10.5vw, 5.2rem);
+  font-weight: 720;
+  font-stretch: 118%;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+.lead {
+  max-width: 26em;
+  margin-top: clamp(1.4rem, 4vw, 2.25rem);
+  font-size: clamp(1.12rem, 2.3vw, 1.3rem);
+  line-height: 1.45;
+}
+/* Emphasis in the lead: no extra weight, a trace span laid behind the words. */
+.lead b {
+  font-weight: inherit;
+  padding: .04em .22em;
+  margin: 0 -.04em;
+  border-radius: .08em;
+  background: var(--hl);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.org { white-space: nowrap; }
+.org svg {
+  width: .86em;
+  height: .86em;
+  margin-right: .24em;
+  vertical-align: -.08em;
+  fill: var(--accent);
+}
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  margin-top: 1rem;
+  font-weight: 520;
+}
+
+/* Trace: one sweep on load, lanes share the label column ------------- */
+
+.trace { margin-top: clamp(2.5rem, 6vw, 3.75rem); }
+.lanes {
+  font-size: .8rem;
+  line-height: 24px;
+  color: var(--muted);
+}
+.plot { position: relative; height: 72px; overflow: hidden; }
+.trace-bars {
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 100% 0 0);
+  animation: sweep 1.8s cubic-bezier(.3, .1, .2, 1) .3s forwards;
+}
+.l0 { fill: var(--l0); }
+.l1 { fill: var(--l1); }
+.l2 { fill: var(--l2); }
+.playhead {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: play 1.8s cubic-bezier(.3, .1, .2, 1) .3s forwards, fade .35s ease-out 2.1s forwards;
+}
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1.5px;
+  background: var(--ink);
+}
+@keyframes sweep { to { clip-path: inset(0 0 0 0); } }
+@keyframes play { to { transform: translateX(100%); } }
+@keyframes fade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .trace-bars { animation: none; clip-path: none; }
+  .playhead { display: none; }
+}
+
+/* Sections: label | what | when -------------------------------------- */
+
+.section {
+  row-gap: .4rem;
+  margin-top: clamp(2.75rem, 6vw, 3.75rem);
+}
+.section-title {
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.7rem;
+  color: var(--muted);
+}
+.stack { display: grid; gap: 1.5rem; }
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+.entry > * { grid-column: 1; max-width: 34rem; }
+.entry > .when { grid-column: 2; grid-row: 1; }
+.entry-title { font-size: 1.1rem; font-weight: 640; line-height: 1.7rem; text-wrap: balance; }
+.entry-title { position: relative; }
+/* Organisation marks: one colour, hung in the gutter beside the title. */
+.mark {
+  position: absolute;
+  right: calc(100% + .7rem);
+  top: .36rem;
+  height: 1rem;
+  width: calc(1rem * var(--ar));
+  fill: var(--accent);
+}
+.when {
+  font-size: .86rem;
+  line-height: 1.7rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.role { color: var(--muted); }
+.role + p { margin-top: .5rem; }
+
+.paper-title { font-weight: 560; line-height: 1.45; padding-top: .12rem; }
+.authors { margin-top: .3rem; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.authors b { font-weight: 620; color: var(--ink); }
+
+.footer {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+  font-size: .8rem;
+  color: var(--faint);
+}
+.footer p { grid-column: 2; }
+
+/* Narrow screens ----------------------------------------------------- */
+
+@media (max-width: 42rem) {
+  :root { --gap: .9rem; }
+  .section, .footer { grid-template-columns: minmax(0, 1fr); }
+  .footer p { grid-column: 1; }
+  .contact { column-gap: 1rem; }
+  .trace { --label: 3.9rem; }
+  .lanes { font-size: .72rem; line-height: 22px; }
+  .plot { height: 66px; }
+  .entry > :not(.entry-title, .when) { grid-column: 1 / -1; }
+  .mark { position: static; margin-right: .5rem; vertical-align: -.12em; }
+  .paper { grid-template-columns: minmax(0, 1fr); }
+  .paper > .when { grid-column: 1; grid-row: auto; order: -1; line-height: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-pplx" viewBox="0 0 24 24"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></symbol>
+  <symbol id="m-uw" viewBox="0 0 1458 1004"><polygon points="2,2 567,3 567,242 453,241 530,548 677,4 903,4 1038,551 1122,244 1018,244 1015,3 1455,2 1456,241 1341,242 1139,1002 820,1002 727,638 630,1002 307,1002 119,244 3,243"/></symbol>
+  <symbol id="m-wisc" viewBox="0 0 247 233.09"><path transform="matrix(3.6216 0 0 3.6216 .9128 .52896)" d="m57.496 0.201c-5.334 0.063-10.276 0.606-10.276 0.606l-0.181 1.593h-2e-3 1e-3l-1.7 14.879s1.086 0.018 1.48 0.76c0.393 0.734 0.478 1.319 0.14 2.38l-3.905 14.903-2.609-12.07c-0.24-0.96-0.218-2.476 0.199-3.375 0.307-0.665 0.753-0.938 1.056-1.05l1.826-17.706a98.68 98.68 0 0 0-8.871 1.362c-4.287 0.878-7.94 1.932-7.94 1.932l-2.076 18.057s0.83 0.018 1.304 0.916c0.544 1.025 0.316 1.521 0 2.847l-3.615 14.43-2.629-11.914c-0.234-1.02-0.217-2.663 0.158-3.472 0.35-0.75 0.759-1.157 1.07-1.375l1.901-18.444c-1.555 0.55-6.582 2.408-10.814 4.863-4.445 2.578-7.607 5.362-7.607 5.362l-2.035 18.857s0.858-0.53 1.936-0.195c1.069 0.33 1.35 1.153 1.66 2.126l7.818 23.743c3.603-5.217 9.094-7.797 15.22-9.3a54.27 54.27 0 0 1 1.58-0.364l2.767-13.884 2.766 12.792s2.527-0.34 6.5-0.136c4.487 0.23 7.788 0.982 9.395 1.424 0.714 0.196 1.097 0.332 1.097 0.332l9.405-30.052s0.428-2.194 1.54-2.964c0.79-0.547 1.818-0.468 1.818-0.468l1.777-17.12s-3.477-0.353-10.154-0.276"/></symbol>
+</svg>
+
+<header>
+  <div class="id">
+    <picture>
+      <source type="image/avif" srcset="assets/portrait.avif">
+      <img src="assets/portrait.jpg" width="256" height="256" alt="Portrait of Yibo Wu">
+    </picture>
+    <h1 class="name">Yibo Wu</h1>
+  </div>
+  <p class="lead">I build ML systems at <b class="org"><svg aria-hidden="true"><use href="#m-pplx"/></svg>Perplexity AI</b> in <b>Seattle</b>, making large models fast to train and serve.</p>
+  <p class="contact">
+    <a href="mailto:wetabq@gmail.com">wetabq@gmail.com</a>
+    <a href="https://github.com/WetABQ">GitHub</a>
+    <a href="https://www.linkedin.com/in/yibo-wu-226200219/">LinkedIn</a>
+  </p>
+</header>
+
+<div class="trace row" aria-hidden="true">
+  <div class="lanes"><div>Compute</div><div>Memory</div><div>Network</div></div>
+  <div class="plot"><!-- trace:start --><svg class="trace-bars" viewBox="0 0 1000 72" preserveAspectRatio="none" focusable="false"><rect class="l0" x="0" y="6.0" width="34.2" height="12"/><rect class="l2" x="10.3" y="54.0" width="51.9" height="12"/><rect class="l1" x="7.4" y="30.0" width="24.3" height="12"/><rect class="l0" x="41.8" y="6.0" width="74.6" height="12"/><rect class="l2" x="77.7" y="54.0" width="74.2" height="12"/><rect class="l1" x="71.3" y="30.0" width="37.7" height="12"/><rect class="l0" x="120.6" y="6.0" width="95.0" height="12"/><rect class="l2" x="168.6" y="54.0" width="55.5" height="12"/><rect class="l1" x="192.1" y="30.0" width="22.8" height="12"/><rect class="l0" x="220.0" y="6.0" width="49.1" height="12"/><rect class="l2" x="249.7" y="54.0" width="56.0" height="12"/><rect class="l1" x="235.6" y="30.0" width="33.0" height="12"/><rect class="l0" x="277.5" y="6.0" width="67.0" height="12"/><rect class="l2" x="331.1" y="54.0" width="55.3" height="12"/><rect class="l1" x="319.5" y="30.0" width="28.9" height="12"/><rect class="l0" x="353.5" y="6.0" width="56.3" height="12"/><rect class="l2" x="393.9" y="54.0" width="37.5" height="12"/><rect class="l1" x="383.8" y="30.0" width="22.1" height="12"/><rect class="l0" x="416.5" y="6.0" width="93.5" height="12"/><rect class="l2" x="488.4" y="54.0" width="45.6" height="12"/><rect class="l1" x="467.5" y="30.0" width="40.7" height="12"/><rect class="l0" x="516.8" y="6.0" width="42.3" height="12"/><rect class="l2" x="538.0" y="54.0" width="40.4" height="12"/><rect class="l1" x="538.7" y="30.0" width="24.5" height="12"/><rect class="l0" x="568.4" y="6.0" width="44.8" height="12"/><rect class="l2" x="601.1" y="54.0" width="26.2" height="12"/><rect class="l1" x="585.6" y="30.0" width="25.2" height="12"/><rect class="l0" x="620.3" y="6.0" width="49.1" height="12"/><rect class="l2" x="644.4" y="54.0" width="47.3" height="12"/><rect class="l1" x="635.8" y="30.0" width="29.3" height="12"/><rect class="l0" x="675.3" y="6.0" width="94.3" height="12"/><rect class="l1" x="743.2" y="30.0" width="24.4" height="12"/><rect class="l0" x="776.4" y="6.0" width="87.5" height="12"/><rect class="l1" x="834.7" y="30.0" width="29.1" height="12"/><rect class="l0" x="869.7" y="6.0" width="82.8" height="12"/><rect class="l2" x="909.6" y="54.0" width="70.8" height="12"/><rect class="l1" x="908.7" y="30.0" width="45.0" height="12"/><rect class="l0" x="960.8" y="6.0" width="39.2" height="12"/></svg><!-- trace:end --><span class="playhead"></span></div>
+</div>
+
+<section class="section row" aria-labelledby="now">
+  <h2 class="section-title" id="now">Now</h2>
+  <div class="stack">
+    <article class="entry">
+      <h3 class="entry-title"><svg class="mark" style="--ar:1" aria-hidden="true"><use href="#m-pplx"/></svg>Perplexity AI</h3>
+      <span class="when">2026 – now</span>
+      <p class="role">Member of Technical Staff</p>
+      <p>Inference engines, GPU kernels, RL training systems, and on-device inference, including <a href="https://github.com/perplexityai/pplx-garden/tree/main/lily">Lily</a> for Apple silicon.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section row" aria-labelledby="before">
+  <h2 class="section-title" id="before">Before</h2>
+  <div class="stack">
+    <article class="entry">
+      <h3 class="entry-title"><svg class="mark" style="--ar:1.45" aria-hidden="true"><use href="#m-uw"/></svg>University of Washington</h3>
+      <span class="when">2025 – 2026</span>
+      <p class="role">Networking for AI clusters, with <a href="https://homes.cs.washington.edu/~arvind/">Arvind Krishnamurthy</a>, <a href="https://pages.cs.wisc.edu/~mgliu/">Ming Liu</a>, and <a href="https://homes.cs.washington.edu/~cxyzhao/">Chenxingyu Zhao</a></p>
+    </article>
+    <article class="entry">
+      <h3 class="entry-title"><svg class="mark" style="--ar:1.06" aria-hidden="true"><use href="#m-wisc"/></svg>University of Wisconsin–Madison</h3>
+      <span class="when">2024 – 2025</span>
+      <p class="role">Data systems, with <a href="https://pages.cs.wisc.edu/~remzi/">Remzi Arpaci-Dusseau</a> and <a href="https://xiangpeng.systems/">Xiangpeng Hao</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="section row" aria-labelledby="papers">
+  <h2 class="section-title" id="papers">Papers</h2>
+  <ol class="stack">
+    <li class="entry paper">
+      <p class="paper-title"><a href="https://arxiv.org/abs/2512.11094">SHIFT: Exploring the Boundary of RDMA Network Fault Tolerance</a></p>
+      <span class="when">EuroSys 2027</span>
+      <p class="authors">Shengkai Lin, Kairui Zhou, Hongtao Zhang, <b>Yibo Wu</b>, Yi Pan, Yihan Yang, Qinwei Yang, Wei Zhang, Arvind Krishnamurthy, Shizhen Zhao</p>
+    </li>
+    <li class="entry paper">
+      <p class="paper-title"><a href="https://doi.org/10.1145/3789240.3829160">Efficient and Flexible Datapaths for Fine-Grained Rack-Scale Interconnects with Elastic QP</a></p>
+      <span class="when">SIGCOMM 2026</span>
+      <p class="authors">Chenxingyu Zhao, <b>Yibo Wu</b>, Hongtao Zhang, Jaehong Min, Ming Liu, Arvind Krishnamurthy</p>
+    </li>
+    <li class="entry paper">
+      <p class="paper-title"><a href="https://arxiv.org/abs/2605.21603">DynaFlow: Transparent and Flexible Intra-Device Parallelism via Programmable Operator Scheduling</a></p>
+      <span class="when">MLSys 2026</span>
+      <p class="authors">Yi Pan, Yile Gu, Jinbin Luo, <b>Yibo Wu</b>, Ziren Wang, Hongtao Zhang, Ziyi Xu, Shengkai Lin, Baris Kasikci, Stephanie Wang</p>
+    </li>
+    <li class="entry paper">
+      <p class="paper-title"><a href="https://doi.org/10.14778/3773731.3773741">LiquidCache: Efficient Pushdown Caching for Cloud-Native Data Analytics</a></p>
+      <span class="when">VLDB 2025</span>
+      <p class="authors">Xiangpeng Hao, Andrew Lamb, <b>Yibo Wu</b>, Andrea Arpaci-Dusseau, Remzi Arpaci-Dusseau</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section row" aria-labelledby="school">
+  <h2 class="section-title" id="school">School</h2>
+  <div class="stack">
+    <article class="entry">
+      <h3 class="entry-title"><svg class="mark" style="--ar:1.06" aria-hidden="true"><use href="#m-wisc"/></svg>University of Wisconsin–Madison</h3>
+      <span class="when">2022 – 2026</span>
+      <p class="role">B.S. in Computer Science (Honors), Mathematics, and Data Science</p>
+    </article>
+  </div>
+</section>
+
+<footer class="footer row"><p>Updated December 2026</p></footer>
+
+</main>
+</body>
+</html>
