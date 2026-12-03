@@ -285,7 +285,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 </header>
 
 <figure class="flame" id="flame" hidden>
-  <svg role="img" aria-label="Flame graph of where my time goes: mostly Perplexity (inference engines, GPU kernels, RL training, on-device inference), then weekends outside, and a sliver of sleep."></svg>
+  <svg role="img" aria-label="Flame graph of where my time goes: mostly Perplexity (inference engines, GPU kernels, RL training, on-device inference, vibing), then weekends outside, and a sliver of sleep."></svg>
   <figcaption><span class="flame-msg"></span><button type="button" hidden>Reset zoom</button></figcaption>
 </figure>
 
@@ -361,22 +361,23 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 (() => {
   // [name, samples, children]; 1000 samples in all.
   const tree = ["yibo", 1000, [
-    ["perplexity", 780, [
-      ["inference_engines", 330, [
-        ["prefill", 70, []],
+    ["perplexity", 806, [
+      ["inference_engines", 320, [
+        ["prefill", 62, []],
         ["decode", 140, [["speculative", 92, [["verify", 46, []]]]]],
         ["kv_cache", 84, [["prefix", 42, []], ["offload", 34, []]]],
-        ["scheduling", 36, []]]],
-      ["gpu_kernels", 235, [
-        ["moe", 105, [["fused", 65, []]]],
+        ["scheduling", 34, []]]],
+      ["gpu_kernels", 225, [
+        ["moe", 100, [["fused", 62, []]]],
         ["attention", 69, []],
         ["comm", 56, [["rdma", 30, []]]]]],
-      ["rl_training", 125, [["rollouts", 65, []], ["weight_sync", 50, []]]],
-      ["on_device", 90, [["lily", 85, [["metal", 70, []]]]]]]],
-    ["weekends", 172, [
-      ["climbing", 75, [["bouldering", 52, []]]],
-      ["hiking", 55, []],
-      ["cooking", 38, []]]],
+      ["rl_training", 115, [["rollouts", 65, []], ["weight_sync", 50, []]]],
+      ["on_device", 90, [["lily", 85, [["metal", 70, []]]]]],
+      ["vibing", 56, []]]],
+    ["weekends", 146, [
+      ["climbing", 66, [["bouldering", 44, []]]],
+      ["hiking", 46, []],
+      ["cooking", 32, []]]],
     ["sleep", 48, []]]];
 
   const fig = document.getElementById("flame");
