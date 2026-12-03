@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#EEF1F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Yibo Wu">
-<meta property="og:description" content="ML systems at Perplexity AI, making large models fast to train and serve.">
+<meta property="og:description" content="I build ML systems at Perplexity AI in Seattle, making large models fast to train and serve.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://wetabq.github.io/">
 <meta property="og:image" content="https://wetabq.github.io/assets/og.png?v=2">
@@ -285,7 +285,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 </header>
 
 <figure class="flame" id="flame" hidden>
-  <svg role="img" aria-label="Flame graph of where my time goes: mostly Perplexity (inference engines, GPU kernels, RL training, on-device inference, vibing), then weekends outside, and a sliver of sleep."></svg>
+  <svg role="img" aria-label="Flame graph of where my time goes: mostly Perplexity (inference engines, GPU kernels, RL training, on-device inference, vibing), then weekends outside."></svg>
   <figcaption><span class="flame-msg"></span><button type="button" hidden>Reset zoom</button></figcaption>
 </figure>
 
@@ -361,24 +361,23 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 (() => {
   // [name, samples, children]; 1000 samples in all.
   const tree = ["yibo", 1000, [
-    ["perplexity", 806, [
-      ["inference_engines", 320, [
+    ["perplexity", 854, [
+      ["inference_engines", 340, [
         ["prefill", 62, []],
-        ["decode", 140, [["speculative", 92, [["verify", 46, []]]]]],
+        ["decode", 150, [["speculative", 98, [["verify", 50, []]]]]],
         ["kv_cache", 84, [["prefix", 42, []], ["offload", 34, []]]],
-        ["scheduling", 34, []]]],
-      ["gpu_kernels", 225, [
-        ["moe", 100, [["fused", 62, []]]],
-        ["attention", 69, []],
+        ["scheduling", 44, []]]],
+      ["gpu_kernels", 240, [
+        ["moe", 108, [["fused", 66, []]]],
+        ["attention", 76, []],
         ["comm", 56, [["rdma", 30, []]]]]],
       ["rl_training", 115, [["rollouts", 65, []], ["weight_sync", 50, []]]],
       ["on_device", 90, [["lily", 85, [["metal", 70, []]]]]],
-      ["vibing", 56, []]]],
+      ["vibing", 69, []]]],
     ["weekends", 146, [
       ["climbing", 66, [["bouldering", 44, []]]],
       ["hiking", 46, []],
-      ["cooking", 32, []]]],
-    ["sleep", 48, []]]];
+      ["cooking", 32, []]]]]];
 
   const fig = document.getElementById("flame");
   const svg = fig.querySelector("svg");
